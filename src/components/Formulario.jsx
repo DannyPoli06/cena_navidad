@@ -3,7 +3,7 @@ import { guardarConfirmacion } from '../firebase';
 
 // false = MODO PRUEBAS (al recargar la página puedes volver a llenar el formulario)
 // true  = MODO PRODUCCIÓN (limita a 1 respuesta por dispositivo con localStorage)
-const BLOQUEAR_UNA_VEZ_POR_DISPOSITIVO = false;
+const BLOQUEAR_UNA_VEZ_POR_DISPOSITIVO = true;
 
 const STORAGE_KEY = 'cena_navidad_rsvp_v2';
 const LEGACY_STORAGE_KEYS = ['cena_navidad_rsvp_v1'];
