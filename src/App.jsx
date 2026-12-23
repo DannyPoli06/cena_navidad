@@ -30,7 +30,7 @@ const EVENTO = {
   hora: '8:30 PM',
   lugar: 'Casa N7 - Casa de Adri',
   direccion:
-    ' De la panaderia don vini una cuadra mas arriba en la casa esquinera',
+    ' Ya saben donde queda',
   googleMapsUrl: 'https://maps.app.goo.gl/npv4usc1KGjUo55H8',
 
   // Mensaje cálido familiar y cierre
