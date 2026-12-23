@@ -8,8 +8,11 @@ const BLOQUEAR_UNA_VEZ_POR_DISPOSITIVO = true;
 const STORAGE_KEY = 'cena_navidad_rsvp_v2';
 const LEGACY_STORAGE_KEYS = ['cena_navidad_rsvp_v1'];
 
-function leerRespuestaGuardada() {
+export function leerRespuestaGuardada() {
+  if (!BLOQUEAR_UNA_VEZ_POR_DISPOSITIVO) return null;
   try {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('reset') === '1') return null;
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw);
@@ -230,6 +233,10 @@ export default function Formulario({ onConfirmado }) {
       >
         ¿Nos acompañarán en esta cena?
       </h2>
+      <p className="mx-auto mt-2 max-w-[32ch] text-center text-[11.5px] leading-relaxed text-[#6B5B55]">
+        Por favor llena <strong className="font-semibold text-[#4A3B37]">una sola confirmación por familia</strong>{' '}
+        indicando el total de integrantes.
+      </p>
 
       {/* Botones Sí / No */}
       <div className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">

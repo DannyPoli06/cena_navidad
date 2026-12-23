@@ -1,3 +1,5 @@
+import { leerRespuestaGuardada } from './Formulario';
+
 /* Adornos navideños vectoriales ligeros inspirados en tarjetas clásicas
    (ramitas de pino, hojas de acebo, bayas rojas, lazo carmesí y estrellas doradas) */
 
@@ -146,6 +148,7 @@ export default function Sobre({
   // Vista 1: Sobre cerrado o en plena animación de apertura 3D
   if (estado !== 'abierto') {
     const abriendo = estado === 'abriendo';
+    const yaRespondio = Boolean(leerRespuestaGuardada());
 
     return (
       <div className="relative z-10 flex min-h-dvh w-full flex-col items-center justify-center px-5 py-10">
@@ -241,12 +244,43 @@ export default function Sobre({
 
         {/* Detalle discreto inferior */}
         <p
-          className={`mt-8 text-center text-[11px] tracking-[0.2em] uppercase text-[#EAD8B6]/60 transition-opacity duration-500 ${
+          className={`mt-7 text-center text-[11px] tracking-[0.2em] uppercase text-[#EAD8B6]/70 transition-opacity duration-500 ${
             abriendo ? 'opacity-0' : 'opacity-100'
           }`}
         >
           {evento.mes} {evento.dia} • {evento.hora}
         </p>
+
+        {/* Aviso elegante antes de abrir el sobre (Opción A) */}
+        <aside
+          role="note"
+          aria-label="Aviso importante sobre la confirmación"
+          className={`mt-6 w-full max-w-[356px] rounded-xl border border-[#E5C06E]/35 bg-[#2A050A]/65 px-4 py-3 text-center shadow-lg backdrop-blur-sm transition-opacity duration-500 ${
+            abriendo ? 'opacity-0' : 'opacity-100'
+          }`}
+        >
+          {yaRespondio ? (
+            <p className="text-[12px] leading-relaxed text-[#F3E6CE]/92">
+              <span className="font-semibold text-[#E5C06E]">✓ Tu confirmación ya fue registrada.</span>{' '}
+              Toca el sobre cuando quieras para volver a ver la hora y la ubicación.
+            </p>
+          ) : (
+            <>
+              <p className="flex items-center justify-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-[0.2em] text-[#E5C06E]">
+                <svg className="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <path strokeLinecap="round" d="M12 16v-4M12 8h.01" />
+                </svg>
+                <span>Importante</span>
+              </p>
+              <p className="mt-1.5 text-[12px] leading-relaxed text-[#F5EAD6]/90">
+                La confirmación se llena{' '}
+                <strong className="font-semibold text-[#FFF7E8]">una sola vez por familia</strong>{' '}
+                indicando el total de asistentes. Luego podrás abrir este enlace cuando quieras para ver la hora y ubicación.
+              </p>
+            </>
+          )}
+        </aside>
       </div>
     );
   }
