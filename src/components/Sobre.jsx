@@ -299,7 +299,7 @@ export default function Sobre({
             {/* Cita bíblica superior */}
             {evento.versiculo && (
               <blockquote className="mx-auto mt-2 max-w-[30ch] rounded-xl border border-[#C8A253]/35 bg-[#F5ECE0]/85 px-4 py-2.5 text-center">
-                <p className="font-serif text-[15px] italic leading-snug text-[#4E3934]">
+                <p className="font-serif text-[20px] italic leading-snug text-[#4E3934]">
                   “{evento.versiculo}”
                 </p>
                 {evento.cita && (
