@@ -1,0 +1,17 @@
+# Dependencias y build
+node_modules/
+dist/
+
+# Netlify & Firebase local
+.netlify/
+.firebase/
+
+# Variables de entorno locales
+.env
+.env.local
+.env.*.local
+
+# Logs y editor
+npm-debug.log*
+.DS_Store
+Thumbs.db

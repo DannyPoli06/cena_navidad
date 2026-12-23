@@ -1,7 +1,0 @@
-Cómo cambiar la música de la invitación:
-
-1. Pega tu canción descargada dentro de esta carpeta (`public/audio/`).
-2. Renómbrala exactamente a: musica-navidad.mp3
-   (Ruta final: public/audio/musica-navidad.mp3)
-3. Si prefieres usar otro nombre o formato (ej. .m4a o .ogg), actualiza la línea
-   `audioUrl: '/audio/musica-navidad.mp3'` en `src/App.jsx`.
