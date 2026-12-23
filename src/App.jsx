@@ -30,7 +30,7 @@ const EVENTO = {
   hora: '8:30 PM',
   lugar: 'Casa N7 - Casa de Adri',
   direccion:
-    'Calle Principal #123 De la panaderia don vini una cuadra mas arriba en la casa apegada a la esquina',
+    'Calle Principal #123 De la panaderia don vini una cuadra mas arriba en la casa esquinera',
   googleMapsUrl: 'https://maps.app.goo.gl/npv4usc1KGjUo55H8',
 
   // Mensaje cálido familiar y cierre
@@ -219,7 +219,7 @@ function VistaAdmin() {
                 {resumen.totalPersonas}
               </span>
               <span className="mt-0.5 block text-[11px] uppercase tracking-wider text-[#E5C06E]">
-                Personas
+                Personas en Total
               </span>
             </div>
 
@@ -228,7 +228,7 @@ function VistaAdmin() {
                 {resumen.asisten.length}
               </span>
               <span className="mt-0.5 block text-[11px] uppercase tracking-wider text-[#5C4D48]">
-                Sí asisten
+                Familias Sí asisten
               </span>
             </div>
 
@@ -237,7 +237,7 @@ function VistaAdmin() {
                 {resumen.noAsisten.length}
               </span>
               <span className="mt-0.5 block text-[11px] uppercase tracking-wider text-[#5C4D48]">
-                No asisten
+                Familias No asisten
               </span>
             </div>
           </div>
